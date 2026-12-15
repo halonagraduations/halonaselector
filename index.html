@@ -265,7 +265,7 @@ tr.sep td b{color:var(--tx);font-weight:600;margin-left:8px;letter-spacing:0;tex
 .fdd>summary::-webkit-details-marker{display:none}.fdd>summary::after{content:'\25BE';color:var(--mu);transition:transform .25s}
 .fdd[open]>summary::after{transform:rotate(180deg)}.fdd .fdb{margin-top:14px}.fdd .fdb h4{margin:18px 0 8px;font-size:13px;color:var(--mu);font-weight:600}
 .ib.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-</style><script>window.API_URL="https://script.google.com/macros/s/AKfycbx01zBivQ-OpyPUVjOapf7BOlPIakwlH7diTuzLCefqwMqrJsF2I2d37gd6xPDDs4eT/exec";window.qpParse=function(){var q=new URLSearchParams(location.search),f=(q.get('folder')||'').trim();if(!f)return null;
+</style><script>window.WA_ADMIN="6289800006244";window.API_URL="https://script.google.com/macros/s/AKfycbx01zBivQ-OpyPUVjOapf7BOlPIakwlH7diTuzLCefqwMqrJsF2I2d37gd6xPDDs4eT/exec";window.qpParse=function(){var q=new URLSearchParams(location.search),f=(q.get('folder')||'').trim();if(!f)return null;
 var m=f.match(/folders\/([\w-]+)/)||f.match(/[?&]id=([\w-]+)/);if(m)f=m[1];
 var MN={jan:1,feb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,aug:8,ags:8,sep:9,okt:10,oct:10,nov:11,des:12,dec:12},p2=function(n){return String(n).padStart(2,"0")},fy=function(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())},tg=(q.get('tgl')||'').trim(),d='',a=tg.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
 if(a)d=a[1]+'-'+p2(a[2])+'-'+p2(a[3]);else{a=tg.match(/(\d{1,2})\s+([A-Za-z]+)\.?(?:\s+(\d{4}))?/);if(a&&MN[a[2].slice(0,3).toLowerCase()]){var mo=MN[a[2].slice(0,3).toLowerCase()],now=new Date(),y=+a[3]||now.getFullYear();if(!a[3]&&new Date(y,mo-1,+a[1])-now>60*864e5)y--;d=y+'-'+p2(mo)+'-'+p2(a[1])}}
@@ -971,10 +971,10 @@ async function cpInit(){
   if(!j||!j.found||!j.data){bad('Link tidak ditemukan atau sudah tidak berlaku. Hubungi admin.<br><small style="opacity:.6">Link not found or no longer valid. Please contact the admin.</small>');return}
   p={...j.data,u:window.API_URL,x:j.exp||'',_pre:1}}
  document.documentElement.dataset.t=p.t||'light';try{applyPal(p.pl?JSON.parse(p.pl):{id:'violet'},(p.t||'light')=='dark')}catch(e){}
- document.title=p.v+' · Photo Selector';
+ document.title=p.v+' · Photo Selector';if(!String(p.a||'').replace(/\D/g,''))p.a=window.WA_ADMIN;
  if(p.u&&p.i&&!p._pre){bootSplash(p.v);
   try{const j=await Promise.race([fetch(p.u+'?action=getLink&id='+encodeURIComponent(p.i)+'&t='+Date.now()).then(r=>r.json()),new Promise((_,rj)=>setTimeout(rj,6000))]);if(j&&j.found)p.x=j.exp||''}catch(e){}}
- if(p.x&&ymd(new Date())>p.x){cpExpired(p);return}try{window.__trk&&window.__trk(p)}catch(e){}const fm={ch:'both',lf:'dash',...(p.fm||{})},t0=Date.now(),SND='<svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+ if(p.x&&ymd(new Date())>p.x){cpExpired(p);return}try{window.__trk&&window.__trk(p)}catch(e){}const fm={ch:'both',lf:'dash',...(p.fm||{})},t0=Date.now(),SND='<svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';if(fm.ch=='sheet')fm.ch='both';
  const K0='pk_'+p.i,KV='pkv2',rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},S=new Set(rd(K0,[])),th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w,
  CW={s:'min(140px,21vw)',m:'min(200px,29vw)',l:'min(280px,44vw)'},dt=p.d?new Date(p.d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long'}):'',
  cmp=(a,b)=>a.name.localeCompare(b.name,'id',{numeric:true,sensitivity:'base'}),vw={sz:'m',fit:'full',so:'o',nm:'1',...rd(KV,{})};
